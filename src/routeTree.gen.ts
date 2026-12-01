@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiPublicPaystackWebhookRouteImport } from './routes/api/public/paystack-webhook'
+import { Route as ApiWalletFundingRouteImport } from './routes/api/wallet/funding'
 import { Route as ApiWalletPinRouteImport } from './routes/api/wallet/pin'
 import { Route as ApiWalletResolveAccountRouteImport } from './routes/api/wallet/resolve-account'
 import { Route as ApiWalletSavingsRouteImport } from './routes/api/wallet/savings'
@@ -27,6 +28,11 @@ const ApiPublicPaystackWebhookRoute =
     path: '/api/public/paystack-webhook',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiWalletFundingRoute = ApiWalletFundingRouteImport.update({
+  id: '/api/wallet/funding',
+  path: '/api/wallet/funding',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiWalletPinRoute = ApiWalletPinRouteImport.update({
   id: '/api/wallet/pin',
   path: '/api/wallet/pin',
@@ -51,6 +57,7 @@ const ApiWalletTransferRoute = ApiWalletTransferRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/api/public/paystack-webhook': typeof ApiPublicPaystackWebhookRoute
+  '/api/wallet/funding': typeof ApiWalletFundingRoute
   '/api/wallet/pin': typeof ApiWalletPinRoute
   '/api/wallet/resolve-account': typeof ApiWalletResolveAccountRoute
   '/api/wallet/savings': typeof ApiWalletSavingsRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/api/public/paystack-webhook': typeof ApiPublicPaystackWebhookRoute
+  '/api/wallet/funding': typeof ApiWalletFundingRoute
   '/api/wallet/pin': typeof ApiWalletPinRoute
   '/api/wallet/resolve-account': typeof ApiWalletResolveAccountRoute
   '/api/wallet/savings': typeof ApiWalletSavingsRoute
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/api/public/paystack-webhook': typeof ApiPublicPaystackWebhookRoute
+  '/api/wallet/funding': typeof ApiWalletFundingRoute
   '/api/wallet/pin': typeof ApiWalletPinRoute
   '/api/wallet/resolve-account': typeof ApiWalletResolveAccountRoute
   '/api/wallet/savings': typeof ApiWalletSavingsRoute
@@ -78,6 +87,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/api/public/paystack-webhook'
+    | '/api/wallet/funding'
     | '/api/wallet/pin'
     | '/api/wallet/resolve-account'
     | '/api/wallet/savings'
@@ -86,6 +96,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/api/public/paystack-webhook'
+    | '/api/wallet/funding'
     | '/api/wallet/pin'
     | '/api/wallet/resolve-account'
     | '/api/wallet/savings'
@@ -94,6 +105,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/api/public/paystack-webhook'
+    | '/api/wallet/funding'
     | '/api/wallet/pin'
     | '/api/wallet/resolve-account'
     | '/api/wallet/savings'
@@ -103,6 +115,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ApiPublicPaystackWebhookRoute: typeof ApiPublicPaystackWebhookRoute
+  ApiWalletFundingRoute: typeof ApiWalletFundingRoute
   ApiWalletPinRoute: typeof ApiWalletPinRoute
   ApiWalletResolveAccountRoute: typeof ApiWalletResolveAccountRoute
   ApiWalletSavingsRoute: typeof ApiWalletSavingsRoute
@@ -123,6 +136,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/paystack-webhook'
       fullPath: '/api/public/paystack-webhook'
       preLoaderRoute: typeof ApiPublicPaystackWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/wallet/funding': {
+      id: '/api/wallet/funding'
+      path: '/api/wallet/funding'
+      fullPath: '/api/wallet/funding'
+      preLoaderRoute: typeof ApiWalletFundingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/wallet/pin': {
@@ -159,6 +179,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ApiPublicPaystackWebhookRoute: ApiPublicPaystackWebhookRoute,
+  ApiWalletFundingRoute: ApiWalletFundingRoute,
   ApiWalletPinRoute: ApiWalletPinRoute,
   ApiWalletResolveAccountRoute: ApiWalletResolveAccountRoute,
   ApiWalletSavingsRoute: ApiWalletSavingsRoute,
