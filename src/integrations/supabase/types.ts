@@ -25,6 +25,7 @@ export type Database = {
           recipient_code: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_number: string
           bank_code: string
@@ -56,6 +57,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           consumed?: boolean
@@ -81,19 +83,20 @@ export type Database = {
           currency: string
           id: string
           provider: string
-          provider_data: Json
+          provider_data: NonNullable<Json>
           reference: string
           status: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
           currency?: string
           id?: string
           provider?: string
-          provider_data?: Json
+          provider_data?: NonNullable<Json>
           reference: string
           status?: string
           updated_at?: string
@@ -105,7 +108,7 @@ export type Database = {
           currency?: string
           id?: string
           provider?: string
-          provider_data?: Json
+          provider_data?: NonNullable<Json>
           reference?: string
           status?: string
           updated_at?: string
@@ -118,15 +121,16 @@ export type Database = {
           event_key: string
           event_type: string
           id: string
-          payload: Json
+          payload: NonNullable<Json>
           processed_at: string
           reference: string | null
         }
+        ComputedFields: never
         Insert: {
           event_key: string
           event_type: string
           id?: string
-          payload: Json
+          payload: NonNullable<Json>
           processed_at?: string
           reference?: string | null
         }
@@ -134,7 +138,7 @@ export type Database = {
           event_key?: string
           event_type?: string
           id?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           processed_at?: string
           reference?: string | null
         }
@@ -149,6 +153,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           account_number: string
           created_at?: string
@@ -175,6 +180,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -212,6 +218,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -246,6 +253,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           failed_attempts?: number
           locked_until?: string | null
@@ -275,6 +283,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category?: string
@@ -318,6 +327,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_number: string
           amount: number
@@ -360,6 +370,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           created_at?: string
@@ -393,7 +404,7 @@ export type Database = {
         Args: { p_amount: number; p_goal_id: string; p_user_id: string }
         Returns: number
       }
-      issue_login_code: { Args: never; Returns: string }
+      issue_login_code: { Args: Record<PropertyKey, never>; Returns: string }
       purchase_airtime_for_user: {
         Args: {
           p_amount: number
