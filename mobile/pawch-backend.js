@@ -241,6 +241,11 @@ async function loadSecureData() {
     api("/api/wallet/resolve-account")
       .then((r) => {
         state.banks = r.banks || [];
+        if (r.unavailable) {
+          const sel = $("newRecipientBank");
+          if (sel) sel.innerHTML = '<option value="">Bank transfers are temporarily unavailable</option>';
+          return;
+        }
         renderBankOptions();
       })
       .catch(() => {
