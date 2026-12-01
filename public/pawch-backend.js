@@ -653,12 +653,17 @@ window.openGoalDetail = function (id) {
     ${plan ? `<div class="plan-box">${planHtml(plan)}</div>` : ""}
     ${done ? "" : `<button class="btn btn-primary" onclick="closeModal('goalDetailModal');openFundGoal('${g.id}')">Add money</button>`}`;
   if (Number(g.saved_amount) > 0) {
+    // Withdrawals are paused until the secure withdrawal database function exists.
     const withdrawBtn = document.createElement("button");
     withdrawBtn.className = "btn btn-secondary";
     withdrawBtn.style.marginTop = "10px";
+    withdrawBtn.disabled = true;
     withdrawBtn.textContent = "Withdraw to wallet";
-    withdrawBtn.onclick = () => { window.closeModal("goalDetailModal"); window.openWithdrawGoal(g.id); };
+    const withdrawNote = document.createElement("p");
+    withdrawNote.style.cssText = "margin-top:8px;font-size:13px;opacity:.75;text-align:center";
+    withdrawNote.textContent = "Savings withdrawals are temporarily unavailable.";
     $("gdBody").appendChild(withdrawBtn);
+    $("gdBody").appendChild(withdrawNote);
   }
   $("goalDetailModal").classList.add("show");
 };
