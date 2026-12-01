@@ -52,9 +52,12 @@ function txRows(list) {
     .join("");
 }
 function statusTag(t) {
-  let cls = t.status, label = t.status[0].toUpperCase() + t.status.slice(1);
-  if (t.kind === "transfer" && t.status === "failed") { cls = "reversed"; label = "Reversed"; }
-  if (t.kind === "reversal") label = "Refunded";
+  const status = String(t?.status || "pending").toLowerCase();
+  const allowed = new Set(["pending", "success", "failed", "reversed"]);
+  let cls = allowed.has(status) ? status : "pending";
+  let label = cls.charAt(0).toUpperCase() + cls.slice(1);
+  if (t?.kind === "transfer" && status === "failed") { cls = "reversed"; label = "Reversed"; }
+  if (t?.kind === "reversal") label = "Refunded";
   return `<div class="status-tag ${cls}">${label}</div>`;
 }
 const escapeHtml = (s) =>
@@ -98,37 +101,54 @@ function render() {
 }
 
 async function refresh() {
-  const { data: sess } = await sb.auth.getSession();
+  const { data: sess, error: sessionError } = await sb.auth.getSession();
+  if (sessionError) throw sessionError;
   if (!sess.session) return false;
-  state.user = sess.session.user;
-  const [{ data: profile }, { data: wallet }, { data: txns }] = await Promise.all([
-    sb.from("profiles").select("*").eq("id", state.user.id).maybeSingle(),
-    sb.from("wallets").select("*").eq("user_id", state.user.id).maybeSingle(),
-    sb.from("transactions").select("*").order("created_at", { ascending: false }).limit(50),
+  const user = sess.session.user;
+  const [profileResult, walletResult, txnResult] = await Promise.all([
+    sb.from("profiles").select("*").eq("id", user.id).maybeSingle(),
+    sb.from("wallets").select("*").eq("user_id", user.id).maybeSingle(),
+    sb.from("transactions").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).limit(50),
   ]);
-  state.profile = profile;
-  state.wallet = wallet;
-  state.txns = txns || [];
+  if (profileResult.error) throw profileResult.error;
+  if (walletResult.error) throw walletResult.error;
+  if (txnResult.error) throw txnResult.error;
+  if (!walletResult.data) throw new Error("Your wallet could not be loaded. Please try again; no balance has been assumed.");
+
+  // Publish a new snapshot only after every required query succeeds. This
+  // prevents a failed request from replacing a real balance with a fake zero.
+  state.user = user;
+  state.profile = profileResult.data;
+  state.wallet = walletResult.data;
+  state.txns = txnResult.data || [];
   render();
   loadSecureData();
   loadSavings();
   return true;
 }
 
+// Airtime, data and bills have no provider yet: show a notice, never a transaction.
+window.comingSoon = function () {
+  toast("This service is coming soon");
+};
+
 // ---------- auth ----------
 window.doLogin = async function () {
   const email = $("loginInput").value.trim();
   const pass = $("loginPass").value;
   const btn = $("loginBtn");
-  btn.disabled = true;
-  const { error } = await sb.auth.signInWithPassword({ email, password: pass });
-  btn.disabled = false;
-  if (error) {
-    window.openResult(false, "Login failed", error.message);
-    return;
+  if (btn) btn.disabled = true;
+  try {
+    const { error } = await sb.auth.signInWithPassword({ email, password: pass });
+    if (error) throw error;
+    await refresh();
+    window.switchTab("dashboard");
+    toast("Welcome to PawchPay");
+  } catch (error) {
+    window.openResult(false, "Login could not be completed", error.message || "Please try again.");
+  } finally {
+    if (btn) btn.disabled = false;
   }
-  await refresh();
-  await startSecurityCheck();
 };
 
 window.doSignUp = async function () {
@@ -147,40 +167,14 @@ window.doSignUp = async function () {
     window.openResult(false, "Sign up failed", error.message);
     return;
   }
-  await refresh();
-  await startSecurityCheck();
-};
-
-async function startSecurityCheck() {
-  const { data, error } = await sb.rpc("issue_login_code");
-  window.go("otp");
-  window.startTimer();
-  if (error) {
-    toast("Could not send code");
-    return;
+  const signedIn = await refresh();
+  if (signedIn) {
+    window.switchTab("dashboard");
+    toast("Your PawchPay account is ready");
+  } else {
+    window.openResult(true, "Check your email", "If email confirmation is enabled, use the confirmation link before signing in.");
+    window.go("login");
   }
-  setText("otpHint", `Demo mode: your security code is ${data}`);
-  toast(`Security code: ${data}`);
-}
-
-window.verifyOtp = async function () {
-  const boxes = document.querySelectorAll("#otp .otp-boxes input");
-  const code = Array.from(boxes)
-    .map((b) => b.value)
-    .join("");
-  if (code.length < 6) {
-    toast("Enter all 6 digits");
-    return;
-  }
-  const { data, error } = await sb.rpc("verify_login_code", { p_code: code });
-  if (error || !data) {
-    window.openResult(false, "Verification failed", "That code looks incorrect or has expired. Please try again.");
-    return;
-  }
-  boxes.forEach((b) => (b.value = ""));
-  await refresh();
-  window.switchTab("dashboard");
-  toast("Welcome to PawchPay");
 };
 
 window.logoutFlow = async function () {
@@ -212,7 +206,7 @@ const digits = (v) => Number(String(v || "").replace(/[^0-9]/g, "")) || 0;
 
 // Inside the Android app the screens are packaged locally, so money requests
 // go to the published server over HTTPS. In the browser they stay same-origin.
-const API_BASE = window.Capacitor?.isNativePlatform?.() ? "https://pawchpay-app-pal.lovable.app" : "";
+const API_BASE = window.Capacitor?.isNativePlatform?.() ? "https://pawchpay.lovable.app" : "";
 
 async function api(path, opts = {}) {
   const { data } = await sb.auth.getSession();
@@ -290,7 +284,7 @@ function pickRecipient(r) {
   pendingRef = null;
   const sub = `${r.accountNumber.slice(0, 3)}•••${r.accountNumber.slice(-4)} · ${r.bankName}`;
   window.selectContact(initials(r.name), r.name, sub);
-  setText("ticketFee", "Charged by Paystack");
+  setText("ticketFee", "Temporarily unavailable");
 }
 
 const origClear = window.clearRecipient;
@@ -395,12 +389,17 @@ async function checkLater(reference, tries = 3) {
     try {
       const r = await api(`/api/wallet/transfer?reference=${encodeURIComponent(reference)}`);
       if (r.status !== "pending") {
-        await refresh();
+        try { await refresh(); } catch (refreshError) {
+          console.error("[transfer] status confirmed but wallet refresh failed", reference, refreshError);
+        }
         toast(r.status === "success" ? "Transfer confirmed by the bank" : "Transfer failed — money returned to your wallet");
         return;
       }
-    } catch {}
+    } catch (error) {
+      console.error("[transfer] status check failed", reference, error);
+    }
   }
+  toast("Transfer is still pending. Check transaction history before trying again. Reference: " + reference);
 }
 
 window.authorizeTransfer = async function () {
@@ -428,7 +427,13 @@ window.authorizeTransfer = async function () {
     const ref = pendingRef;
     pendingRef = null;
     window.closeModal("confirmModal");
-    await refresh();
+    // The transfer API response is authoritative for this attempt. A later
+    // dashboard refresh failure must not relabel an accepted/pending transfer
+    // as "not sent" or encourage the user to submit it again.
+    try { await refresh(); } catch (refreshError) {
+      console.error("[transfer] wallet refresh failed after API response", ref, refreshError);
+      toast("Transfer status received. Wallet refresh is temporarily unavailable.");
+    }
     const to = r.recipientName || recipient.name;
     if (r.status === "success") {
       window.openResult(true, "Transfer successful", `${money(amount)} was delivered to ${to}. Confirmed by the bank.`, () => {
@@ -436,7 +441,7 @@ window.authorizeTransfer = async function () {
         window.switchTab("dashboard");
       });
     } else if (r.status === "pending") {
-      window.openResult(true, "Transfer pending", `${money(amount)} to ${to} is being processed. It is not complete until the bank confirms; if it fails, the money returns to your wallet automatically.`, () => {
+      window.openResult(true, "Transfer pending", `${money(amount)} to ${to} is being processed. It is not complete until the bank confirms; if it fails, the money returns to your wallet automatically. Reference: ${ref}`, () => {
         resetSendForm();
         window.switchTab("dashboard");
       });
@@ -457,16 +462,28 @@ window.authorizeTransfer = async function () {
       window.go("changePin");
     } else {
       window.closeModal("confirmModal");
-      if (e.status !== 423) pendingRef = null; // nothing was sent; a retry gets a new reference
-      await refresh();
-      window.openResult(false, "Transfer not sent", e.message);
+      const definitelyRejected = [400, 401, 402, 403, 404, 409, 423, 428].includes(Number(e.status));
+      if (definitelyRejected) {
+        pendingRef = null;
+        try { await refresh(); } catch (refreshError) {
+          console.error("[transfer] refresh after rejected request failed", refreshError);
+        }
+        window.openResult(false, "Transfer not sent", e.message || "The request was rejected before a transfer was created.");
+      } else {
+        // A timeout, lost connection, or server error can happen after the
+        // provider accepted the instruction. Keep the same idempotency key:
+        // a retry must reconcile the original request, never create a new one.
+        window.openResult(false, "Transfer status not confirmed", "We could not confirm the result of this request. Do not start a new transfer. Your reference is " + (pendingRef || "being retained") + ". Retry the same request later so we can check its status.");
+      }
     }
   } finally {
     sending = false;
     $("authorizeBtn").textContent = "Authorize & Send";
   }
 };
-window.doTransfer = window.authorizeTransfer;
+window.doTransfer = function () {
+  window.openResult(false, "Bank transfers paused", "Bank transfers are temporarily unavailable while PawchPay completes setup. No transfer was initiated and your wallet balance was not changed.");
+};
 
 // ----- transaction PIN: create / change (server-checked) -----
 let pinFlow = { step: null, current: "", first: "" };
@@ -522,9 +539,32 @@ window.pinNext = async function () {
   }
 };
 
-// ----- not yet available: no money moves -----
-window.fundVia = function () {
-  window.openResult(false, "Funding coming soon", "Wallet funding is not available yet. No money was charged.");
+// ----- wallet funding: Paystack checkout; wallet credit only after verified webhook -----
+let fundingBusy = false;
+window.fundVia = async function (method) {
+  window.openResult(false, "Wallet funding paused", "Wallet funding is temporarily unavailable while PawchPay completes setup. Your wallet balance is not affected.");
+  return;
+  if (fundingBusy) return;
+  const amount = digits($("fundAmount")?.value);
+  if (amount < 100 || amount > 1_000_000) {
+    toast("Enter an amount between ₦100 and ₦1,000,000");
+    return;
+  }
+  fundingBusy = true;
+  try {
+    const result = await api("/api/wallet/funding", {
+      method: "POST",
+      body: JSON.stringify({ amount }),
+    });
+    if (!result.authorizationUrl) throw new Error("Payment checkout could not be opened.");
+    // Paystack chooses the available payment channels at checkout. Never
+    // credit the wallet from this browser redirect; the signed webhook does that.
+    window.location.assign(result.authorizationUrl);
+  } catch (e) {
+    window.openResult(false, "Could not start funding", e.message);
+  } finally {
+    fundingBusy = false;
+  }
 };
 window.buyAirtime = function () {
   window.openResult(false, "Airtime coming soon", "Airtime purchase is not available yet. No money was charged.");
@@ -534,6 +574,8 @@ window.buyAirtime = function () {
 state.goals = [];
 let activeGoal = null;
 let savingBusy = false;
+let pendingWithdrawalRef = null;
+let pendingFundingRef = null;
 async function loadSavings() {
   try {
     const r = await api("/api/wallet/savings");
@@ -615,6 +657,19 @@ window.openGoalDetail = function (id) {
     <div class="gd-grid"><div><span>Saved</span><b>${money(g.saved_amount)}</b></div><div><span>Remaining</span><b>${money(remaining)}</b></div><div><span>Target</span><b>${money(g.target_amount)}</b></div><div><span>Started</span><b>${fmtDate(g.created_at)}</b></div></div>
     ${plan ? `<div class="plan-box">${planHtml(plan)}</div>` : ""}
     ${done ? "" : `<button class="btn btn-primary" onclick="closeModal('goalDetailModal');openFundGoal('${g.id}')">Add money</button>`}`;
+  if (Number(g.saved_amount) > 0) {
+    // Withdrawals are paused until the secure withdrawal database function exists.
+    const withdrawBtn = document.createElement("button");
+    withdrawBtn.className = "btn btn-secondary";
+    withdrawBtn.style.marginTop = "10px";
+    withdrawBtn.disabled = true;
+    withdrawBtn.textContent = "Withdraw to wallet";
+    const withdrawNote = document.createElement("p");
+    withdrawNote.style.cssText = "margin-top:8px;font-size:13px;opacity:.75;text-align:center";
+    withdrawNote.textContent = "Savings withdrawals are temporarily unavailable.";
+    $("gdBody").appendChild(withdrawBtn);
+    $("gdBody").appendChild(withdrawNote);
+  }
   $("goalDetailModal").classList.add("show");
 };
 window.selectGoalCat = function (key) {
@@ -657,9 +712,44 @@ window.openFundGoal = function (id) {
   if (!activeGoal) return;
   if (state.hasPin === false) { toast("Create your transaction PIN first"); window.__pinReturn = "savings"; return window.go("changePin"); }
   setText("fundGoalTitle", `Add to ${activeGoal.name}`);
+  $("fundGoalBtn").textContent = "Save now";
+  $("fundGoalBtn").onclick = window.fundGoal;
   setText("fundGoalSub", `Wallet balance: ${money(state.wallet?.balance)}`);
+  pendingFundingRef = crypto.randomUUID();
   $("fundGoalAmount").value = ""; $("fundGoalPin").value = "";
   $("fundGoalModal").classList.add("show");
+};
+window.openWithdrawGoal = function (id) {
+  activeGoal = state.goals.find((g) => g.id === id);
+  if (!activeGoal || Number(activeGoal.saved_amount) <= 0) return;
+  if (state.hasPin === false) { toast("Create your transaction PIN first"); window.__pinReturn = "savings"; return window.go("changePin"); }
+  pendingWithdrawalRef = crypto.randomUUID();
+  setText("fundGoalTitle", "Withdraw from " + activeGoal.name);
+  setText("fundGoalSub", "Up to " + money(activeGoal.saved_amount) + " can be returned to your wallet.");
+  $("fundGoalBtn").textContent = "Withdraw to wallet";
+  $("fundGoalBtn").onclick = window.withdrawGoal;
+  $("fundGoalAmount").value = ""; $("fundGoalPin").value = "";
+  $("fundGoalModal").classList.add("show");
+};
+window.withdrawGoal = async function () {
+  if (savingBusy || !activeGoal) return;
+  const amount = digits($("fundGoalAmount").value);
+  const pin = $("fundGoalPin").value;
+  if (amount < 100) return toast("Minimum is ₦100");
+  if (amount > Number(activeGoal.saved_amount || 0)) return toast("Amount exceeds available savings");
+  if (!/^\d{4}$/.test(pin)) return toast("Enter your 4-digit PIN");
+  savingBusy = true; $("fundGoalBtn").disabled = true; $("fundGoalBtn").textContent = "Processing…";
+  try {
+    await api("/api/wallet/savings", { method: "POST", body: JSON.stringify({ action: "withdraw", goalId: activeGoal.id, amount, pin, reference: pendingWithdrawalRef }) });
+    pendingWithdrawalRef = null;
+    window.closeModal("fundGoalModal");
+    try { await refresh(); } catch (refreshError) {
+      console.error("[savings] wallet refresh failed after withdrawal", refreshError);
+      toast("Withdrawal processed. Wallet display could not refresh; check your transaction history.");
+    }
+    window.openResult(true, "Withdrawal processed", money(amount) + " was returned to your wallet. Check your updated balance and history.");
+  } catch (e) { $("fundGoalPin").value = ""; toast(e.message); }
+  finally { savingBusy = false; $("fundGoalBtn").disabled = false; $("fundGoalBtn").textContent = "Withdraw to wallet"; }
 };
 window.fundGoal = async function () {
   if (savingBusy || !activeGoal) return;
@@ -670,10 +760,14 @@ window.fundGoal = async function () {
   if (!/^\d{4}$/.test(pin)) return toast("Enter your 4-digit PIN");
   savingBusy = true; $("fundGoalBtn").disabled = true; $("fundGoalBtn").textContent = "Saving…";
   try {
-    await api("/api/wallet/savings", { method: "POST", body: JSON.stringify({ action: "fund", goalId: activeGoal.id, amount, pin }) });
+    await api("/api/wallet/savings", { method: "POST", body: JSON.stringify({ action: "fund", goalId: activeGoal.id, amount, pin, reference: pendingFundingRef }) });
+    pendingFundingRef = null;
     window.closeModal("fundGoalModal");
-    await refresh();
-    window.openResult(true, "Money saved", `${money(amount)} moved into ${activeGoal.name}.`);
+    try { await refresh(); } catch (refreshError) {
+      console.error("[savings] wallet refresh failed after contribution", refreshError);
+      toast("Savings contribution processed. Wallet display could not refresh; check your savings and transaction history.");
+    }
+    window.openResult(true, "Money saved", `${money(amount)} was moved into ${activeGoal.name}.`);
   } catch (e) {
     $("fundGoalPin").value = "";
     toast(e.message);
@@ -712,5 +806,22 @@ const installed = window.matchMedia?.("(display-mode: standalone)").matches || w
     if (installed) window.switchTab("dashboard");
     const splash = document.getElementById("splash");
     if (splash) splash.setAttribute("onclick", "switchTab('dashboard')");
+    const fundingReference = new URLSearchParams(window.location.search).get("funding_reference");
+    if (fundingReference) {
+      // Paystack's browser return is not proof of settlement. Only the signed
+      // webhook credits the wallet; this screen deliberately reports pending.
+      const cleanUrl = new URL(window.location.href);
+      cleanUrl.searchParams.delete("funding_reference");
+      window.history.replaceState({}, "", cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+      window.openResult(true, "Payment submitted", "Your payment is awaiting verification. Your wallet is credited only after Paystack confirms the payment. Reference: " + fundingReference);
+      try { await refresh(); } catch (refreshError) {
+        console.error("[funding] wallet refresh after return failed", fundingReference, refreshError);
+      }
+      setTimeout(async () => {
+        try { await refresh(); } catch (refreshError) {
+          console.error("[funding] delayed wallet refresh failed", fundingReference, refreshError);
+        }
+      }, 5000);
+    }
   }
 })();

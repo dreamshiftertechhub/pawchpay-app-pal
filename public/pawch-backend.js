@@ -127,6 +127,11 @@ async function refresh() {
   return true;
 }
 
+// Airtime, data and bills have no provider yet: show a notice, never a transaction.
+window.comingSoon = function () {
+  toast("This service is coming soon");
+};
+
 // ---------- auth ----------
 window.doLogin = async function () {
   const email = $("loginInput").value.trim();
@@ -201,7 +206,7 @@ const digits = (v) => Number(String(v || "").replace(/[^0-9]/g, "")) || 0;
 
 // Inside the Android app the screens are packaged locally, so money requests
 // go to the published server over HTTPS. In the browser they stay same-origin.
-const API_BASE = window.Capacitor?.isNativePlatform?.() ? "https://pawchpay-app-pal.lovable.app" : "";
+const API_BASE = window.Capacitor?.isNativePlatform?.() ? "https://pawchpay.lovable.app" : "";
 
 async function api(path, opts = {}) {
   const { data } = await sb.auth.getSession();

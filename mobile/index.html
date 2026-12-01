@@ -457,16 +457,15 @@
           <input type="password" placeholder="••••••••" id="loginPass" oninput="checkLogin()">
         </div>
         <div style="text-align:right; margin-bottom:20px;">
-          <span class="linktext" style="font-size:13px;" onclick="toast('Password reset link sent')">Forgot password?</span>
+          <span class="linktext" style="font-size:13px;" onclick="toast('Password reset is not connected yet. Please contact PawchPay support.')">Forgot password?</span>
         </div>
         <div class="biocard">
           <div style="width:36px;height:36px;border-radius:10px;background:var(--mint-tint);display:flex;align-items:center;justify-content:center;color:var(--mint-deep);">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11c0 4-1 7-3 9M8 15a13 13 0 000-6M12 3a9 9 0 019 9v1M4 12a8 8 0 0116 0"/></svg>
           </div>
-          <div class="txt"><b>Biometric login</b><span>Use Face ID or fingerprint next time</span></div>
-          <div class="toggle" id="bioToggle" onclick="toggleEl(this)"></div>
+          <div class="txt"><b>Biometric login</b><span>Not connected yet</span></div>
         </div>
-        <button class="btn btn-primary" id="loginBtn" disabled onclick="doLogin()">Continue to Security Check</button>
+        <button class="btn btn-primary" id="loginBtn" disabled onclick="doLogin()">Sign in</button>
         <p class="center-text" style="font-size:13px; color:var(--muted); margin-top:18px;">
           New to PawchPay? <span class="linktext" onclick="go('signUp')">Create account</span>
         </p>
@@ -479,22 +478,15 @@
     <div class="topbar"><div class="iconbtn back" onclick="go('login')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></div></div>
     <div class="scroll">
       <div class="auth-head" style="padding-top:10px;">
-        <h1>Verify it's you</h1>
-        <p>Enter the 6-digit code sent to <b style="color:var(--ink);">+234 801 ••• 5678</b></p>
+        <h1>Device verification</h1>
+        <p style="margin-top:10px;">Email verification for new devices is being prepared. This step is not active yet.</p>
       </div>
-      <div class="otp-boxes">
-        <input maxlength="1" inputmode="numeric" oninput="otpMove(this)">
-        <input maxlength="1" inputmode="numeric" oninput="otpMove(this)">
-        <input maxlength="1" inputmode="numeric" oninput="otpMove(this)">
-        <input maxlength="1" inputmode="numeric" oninput="otpMove(this)">
-        <input maxlength="1" inputmode="numeric" oninput="otpMove(this)">
-        <input maxlength="1" inputmode="numeric" oninput="otpMove(this)">
-      </div>
-      <div class="timer" id="timerTxt">Resend code in 00:30</div>
       <div class="px">
-        <button class="btn btn-primary" onclick="verifyOtp()">Verify &amp; Launch Dashboard</button>
+        <div class="notice" style="margin-top:22px;">
+          <b>Verification unavailable</b>
+          <p style="margin:8px 0 0; line-height:1.6;">No code has been sent. Please return to sign in. PawchPay will not accept a demo code or mark this device as trusted.</p>
+        </div>
       </div>
-      <p class="center-text" id="otpHint" style="font-size:12.5px; color:var(--muted-2); margin-top:16px;">Your security code appears here in demo mode.</p>
     </div>
   </div>
 
@@ -525,8 +517,8 @@
       <div class="quick-grid">
         <div class="quick-item" onclick="go('sendMoney')"><div class="quick-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00875A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div><span>Send Money</span></div>
         <div class="quick-item" onclick="go('fundWallet')"><div class="quick-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00875A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><span>Fund Wallet</span></div>
-        <div class="quick-item" onclick="go('airtime')"><div class="quick-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00875A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div><span>Airtime</span></div>
-        <div class="quick-item" onclick="go('bills')"><div class="quick-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00875A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h16v20l-3-2-3 2-3-2-3 2-3-2-1 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/></svg></div><span>Bills</span></div>
+        <div class="quick-item" onclick="comingSoon()"><div class="quick-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00875A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div><span>Airtime</span></div>
+        <div class="quick-item" onclick="comingSoon()"><div class="quick-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00875A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2h16v20l-3-2-3 2-3-2-3 2-3-2-1 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/></svg></div><span>Bills</span></div>
       </div>
 
       <div class="card savings-entry" onclick="go('savings')" style="margin:22px 22px 0; display:flex; align-items:center; gap:14px; cursor:pointer;">
@@ -535,20 +527,9 @@
         <span style="font-size:20px;color:var(--muted);">›</span>
       </div>
 
-      <div class="card" style="margin:22px 22px 0; display:flex; align-items:center; gap:14px; background:var(--mint-tint); border:none;">
-        <div style="width:44px;height:44px;border-radius:13px;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--mint-deep);flex-shrink:0;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M9 9h4.5a2.5 2.5 0 010 5H9"/></svg></div>
-        <div style="flex:1;">
-          <b style="font-size:14px; display:block;">Get up to ₦500,000 instantly</b>
-          <span style="font-size:12px; color:var(--mint-deep);">Low-interest PawchLoan, no paperwork</span>
-        </div>
-        <div class="chev" onclick="go('loan')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div>
-      </div>
-
-      <div class="section-head" style="margin-top:22px;"><h3>Loans</h3><span onclick="go('loan')">See more</span></div>
-      <div class="loan-chips">
-        <div class="loan-chip" onclick="go('loan')"><b>PawchLoan</b><span>Up to ₦500k</span></div>
-        <div class="loan-chip" onclick="go('loan')"><b>Salary Advance</b><span>Quick cash</span></div>
-        <div class="loan-chip" onclick="go('loan')"><b>Business Loan</b><span>Grow your hustle</span></div>
+      <div class="card" style="margin:22px 22px 0;">
+        <b style="font-size:14px;">Loan services are not available yet</b>
+        <p style="font-size:12.5px;color:var(--muted);line-height:1.6;margin:8px 0 0;">PawchPay has not connected a lending provider. No loan eligibility or approval is currently offered.</p>
       </div>
 
       <div class="section-head"><h3>Recent transactions</h3><span onclick="go('history')">See all</span></div>
@@ -627,9 +608,7 @@
         <label style="font-size:12.5px; font-weight:600; color:var(--muted);">Choose a method</label>
       </div>
       <div style="padding:10px 0;">
-        <div class="list-row" onclick="fundVia('Bank Transfer')"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="21" x2="21" y2="21"/><line x1="5" y1="21" x2="5" y2="10"/><line x1="19" y1="21" x2="19" y2="10"/><polygon points="12 2 21 8 3 8"/></svg></div><div class="body"><b>Bank Transfer</b><span>Use your dedicated PawchPay account</span></div><div class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div></div>
-        <div class="list-row" onclick="fundVia('Debit Card')"><div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="3"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div class="body"><b>Debit Card</b><span>Instant funding, small fee applies</span></div><div class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div></div>
-        <div class="list-row" onclick="fundVia('USSD')"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="9" y1="18" x2="15" y2="18"/></svg></div><div class="body"><b>USSD Code</b><span>No internet needed</span></div><div class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div></div>
+        <div class="list-row" onclick="fundVia('Paystack checkout')"><div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="3"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div class="body"><b>Wallet funding temporarily paused</b><span>Funding will be available after payment setup is completed</span></div><div class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div></div>
       </div>
     </div>
   </div>
@@ -695,33 +674,15 @@
   <div class="screen" id="loan">
     <div class="topbar"><div class="iconbtn back" onclick="go('dashboard')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></div><h3>PawchLoan</h3></div>
     <div class="scroll">
-      <div class="wallet-card" style="margin-top:6px;">
-        <span style="color:#9FB3AC; font-size:12.5px;">You're eligible for</span>
-        <div class="balance">₦500,000</div>
-        <div class="balance-sub"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6FCBA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> 3.5% monthly · repay in 3–12 months</div>
-      </div>
-      <div class="px" style="margin-top:22px;">
-        <label style="font-size:12.5px; font-weight:600; color:var(--muted);">How much do you need?</label>
-      </div>
-      <div class="keypad-preview px"><span class="cur">₦</span><input type="text" id="loanAmount" inputmode="numeric" value="150,000" oninput="formatAmt(this); recalcLoan()"></div>
-      <div class="px">
-        <label style="font-size:12.5px; font-weight:600; color:var(--muted);">Repayment period</label>
-        <div class="pill-row" style="padding:10px 0 4px; margin:0 -22px;">
-          <div class="pill" onclick="selectLoanPeriod(this,3)">3 months</div><div class="pill active" onclick="selectLoanPeriod(this,6)">6 months</div><div class="pill" onclick="selectLoanPeriod(this,12)">12 months</div>
-        </div>
-      </div>
-      <div class="card" style="margin:20px 22px;">
-        <div class="receipt" style="background:transparent; padding:0; margin:0;">
-          <div class="r"><span>Loan amount</span><b id="loanAmountOut">₦150,000</b></div>
-          <div class="r"><span>Interest (3.5%/mo)</span><b id="loanInterestOut">₦31,500</b></div>
-          <div class="r"><span>Monthly repayment</span><b id="loanMonthlyOut">₦30,250</b></div>
-        </div>
-      </div>
-      <div class="px">
-        <button class="btn btn-primary" onclick="applyLoan()">Apply Now</button>
+      <div class="card" style="margin:18px 22px;">
+        <b style="font-size:15px;">PawchLoan is not available yet</b>
+        <p style="font-size:12.5px;color:var(--muted);line-height:1.6;margin:8px 0 0;">Loan applications, eligibility checks, interest rates and repayments are not connected to a lending provider. No loan offer is being made and no application can be submitted.</p>
       </div>
       <div class="section-head"><h3>Loan history</h3><span></span></div>
-      <div class="list-row" style="border-bottom:none;"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M9 9h4.5a2.5 2.5 0 010 5H9"/></svg></div><div class="body"><b>₦80,000 · 3 months</b><span>Fully repaid · 14 Jun 2026</span></div><div class="status-tag success">Closed</div></div>
+      <div class="card" style="margin:6px 22px;">
+        <b style="font-size:14px;">No loan history available</b>
+        <p style="font-size:12.5px;color:var(--muted);line-height:1.6;">Loan applications and repayments are not connected to PawchPay yet.</p>
+      </div>
     </div>
   </div>
 
@@ -747,23 +708,14 @@
   <div class="screen" id="cards">
     <div class="scroll" style="padding-bottom:96px;">
       <div class="topbar" style="padding-top:10px;"><h3 style="font-size:20px;">Cards</h3></div>
-      <div class="virtual-card">
-        <div class="vc-top"><div class="p-mark" style="width:34px;height:34px;font-size:17px;border-radius:10px;">P</div><span style="font-size:11px; color:#9FB3AC;">Virtual USD</span></div>
-        <div class="vc-num" id="cardNum">5399 •••• •••• 4471</div>
-        <div class="vc-bottom">
-          <div><span>Card holder</span><b>David Eze</b></div>
-          <div><span>Expires</span><b>09/29</b></div>
-          <div><span>CVV</span><b id="cardCvv">•••</b></div>
-        </div>
-      </div>
-      <div class="px" style="display:flex; gap:10px; margin-top:16px;">
-        <button class="btn btn-outline btn-sm" onclick="revealCvv()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg> Reveal details</button>
-        <button class="btn btn-outline btn-sm" onclick="copyCardNum()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy number</button>
+      <div class="card" style="margin:6px 22px;">
+        <b style="font-size:14px; display:block;">Cards are not available yet</b>
+        <p style="font-size:12.5px; color:var(--muted); margin:8px 0 0; line-height:1.6;">PawchPay has not connected a live card issuer. No card has been issued, and there are no card details to reveal or copy.</p>
       </div>
       <div class="section-head"><h3>Manage card</h3><span></span></div>
-      <div class="list-row" onclick="toggleFreeze(this)"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/><line x1="19.1" y1="4.9" x2="4.9" y2="19.1"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div><div class="body"><b id="freezeLabel">Freeze card</b><span>Temporarily block all transactions</span></div><div class="toggle" onclick="event.stopPropagation(); toggleEl(this)"></div></div>
-      <div class="list-row" onclick="go('spendLimit')"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div class="body"><b>Set spend limit</b><span>₦300,000 daily limit</span></div><div class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div></div>
-      <div class="list-row" onclick="toast('Physical card request submitted')"><div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="3"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div class="body"><b>Request physical card</b><span>Delivered in 3–5 working days</span></div><div class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div></div>
+
+      <div class="list-row" onclick="go('spendLimit')"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div class="body"><b>Spend limits</b><span>Not active yet</span></div><div class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div></div>
+      <div class="list-row"><div class="ic">＋</div><div class="body"><b>Physical cards</b><span>Card issuance is not connected yet</span></div></div>
       <div class="section-head"><h3>Card transactions</h3><span onclick="switchTab('history')">See all</span></div>
       <div id="txListCards"></div>
     </div>
@@ -782,17 +734,17 @@
         <div class="profile-avatar" id="profileAvatar">PP</div>
         <h3 style="margin:0; font-size:18px;" id="profileName">PawchPay user</h3>
         <span style="font-size:13px; color:var(--muted);" id="profileEmail"></span>
-        <div class="kyc-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Tier 3 Verified</div>
+        <div class="kyc-chip">Verification status unavailable</div>
       </div>
       <div class="stat-grid">
         <div class="stat-box"><b id="profileBalance">₦0.00</b><span>Balance</span></div>
         <div class="stat-box"><b id="profileTxCount">0</b><span>Transactions</span></div>
-        <div class="stat-box"><b>Live</b><span>Account status</span></div>
+        <div class="stat-box"><b>—</b><span>Account status</span></div>
       </div>
       <div class="section-head"><h3>Account</h3><span></span></div>
       <div class="list-row" onclick="go('editProfile')"><div class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div class="body"><b>Edit profile</b><span>Name, email, photo</span></div><div class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div></div>
       <div class="list-row" onclick="go('identityVerification')"><div class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6FCBA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="body"><b>Identity verification</b><span>Increase your limits</span></div><div class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div></div>
-      <div class="list-row" onclick="go('referEarn')"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg></div><div class="body"><b>Refer &amp; earn</b><span>Get ₦1,000 per referral</span></div><div class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div></div>
+      <div class="list-row" onclick="go('referEarn')"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg></div><div class="body"><b>Refer &amp; earn</b><span>Programme not active yet</span></div><div class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div></div>
       <div class="section-head"><h3>App</h3><span></span></div>
       <div class="list-row" onclick="go('settings')"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div><div class="body"><b>Settings</b><span>Security, notifications, linked accounts</span></div><div class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div></div>
       <div class="list-row" onclick="go('support')"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="body"><b>Help &amp; support</b><span>Chat with us, FAQs</span></div><div class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div></div>
@@ -812,17 +764,9 @@
   <div class="screen" id="editProfile">
     <div class="topbar"><div class="iconbtn back" onclick="go('profile')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></div><h3>Edit Profile</h3></div>
     <div class="scroll">
-      <div class="profile-head" style="padding-top:10px;">
-        <div class="profile-avatar" style="position:relative;">DE
-          <div style="position:absolute; bottom:-2px; right:-2px; width:26px;height:26px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;color:#04140E;border:3px solid var(--bg);" onclick="toast('Photo picker opened')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
-        </div>
-      </div>
-      <div class="px">
-        <div class="field"><label>Full name</label><input type="text" value="David Eze"></div>
-        <div class="field"><label>Email</label><input type="text" value="david.eze@email.com"></div>
-        <div class="field"><label>Phone number</label><input type="text" id="editPhone" value=""></div>
-        <div class="field"><label>PawchPay tag</label><input type="text" value="@davideze"></div>
-        <button class="btn btn-primary" onclick="toast('Profile updated'); go('profile')">Save Changes</button>
+      <div class="card" style="margin:12px 22px;">
+        <b style="font-size:14px;">Profile editing is not available yet</b>
+        <p style="font-size:12.5px;color:var(--muted);line-height:1.6;">Your name and account details are currently read from your PawchPay account. Profile changes and photo uploads are not connected on this screen.</p>
       </div>
     </div>
   </div>
@@ -833,11 +777,11 @@
     <div class="scroll">
       <div class="section-head" style="margin-top:6px;"><h3>Security</h3><span></span></div>
       <div class="list-row" onclick="go('changePin')"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div><div class="body"><b>Change transaction PIN</b><span>Used for transfers &amp; payments</span></div><div class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div></div>
-      <div class="list-row"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11c0 4-1 7-3 9M8 15a13 13 0 000-6M12 3a9 9 0 019 9v1M4 12a8 8 0 0116 0"/></svg></div><div class="body"><b>Biometric login</b><span>Face ID / fingerprint</span></div><div class="toggle on" onclick="toggleEl(this)"></div></div>
-      <div class="list-row"><div class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6FCBA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="body"><b>Two-factor authentication</b><span>Extra layer on new devices</span></div><div class="toggle on" onclick="toggleEl(this)"></div></div>
+      <div class="list-row"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11c0 4-1 7-3 9M8 15a13 13 0 000-6M12 3a9 9 0 019 9v1M4 12a8 8 0 0116 0"/></svg></div><div class="body"><b>Biometric login</b><span>Not connected yet</span></div></div>
+      <div class="list-row"><div class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6FCBA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="body"><b>New-device email verification</b><span>Not active yet</span></div></div>
 
       <div class="section-head"><h3>Preferences</h3><span></span></div>
-      <div class="list-row"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div><div class="body"><b>Push notifications</b><span>Transactions &amp; promos</span></div><div class="toggle on" onclick="toggleEl(this)"></div></div>
+      <div class="list-row"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div><div class="body"><b>Push notifications</b><span>Not connected yet</span></div></div>
       <div class="list-row"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></div><div class="body"><b>Dark mode</b><span>Follow system appearance</span></div><div class="toggle" onclick="toggleEl(this)"></div></div>
       <div class="list-row" onclick="toast('Language: English (UK)')"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 010 20 15 15 0 010-20z"/></svg></div><div class="body"><b>Language</b><span>English (UK)</span></div><div class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div></div>
 
@@ -862,8 +806,8 @@
         <div class="field"><input type="text" placeholder="Search FAQs — e.g. 'failed transfer'"></div>
       </div>
       <div class="section-head"><h3>Talk to us</h3><span></span></div>
-      <div class="list-row" onclick="go('liveChat')"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div class="body"><b>Live chat</b><span>Avg. reply time 2 mins</span></div><div class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div></div>
-      <div class="list-row" onclick="toast('Calling +234 700 000 0000')"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div><div class="body"><b>Call support</b><span>+234 700 000 0000</span></div><div class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div></div>
+      <div class="list-row" onclick="go('liveChat')"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div class="body"><b>Support chat</b><span>Not connected yet</span></div><div class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div></div>
+      <div class="list-row"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div><div class="body"><b>Phone support</b><span>Contact details will appear when support is configured</span></div></div>
       <div class="section-head"><h3>Frequently asked</h3><span></span></div>
       <div class="list-row" onclick="toast('Article opened')"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="body"><b>My transfer is pending, what now?</b></div><div class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div></div>
       <div class="list-row" onclick="toast('Article opened')"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="body"><b>How do I increase my transfer limit?</b></div><div class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></div></div>
@@ -875,10 +819,10 @@
   <div class="screen" id="notifications">
     <div class="topbar"><div class="iconbtn back" onclick="go('dashboard')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></div><h3>Notifications</h3></div>
     <div class="scroll">
-      <div class="list-row"><div class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6FCBA5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div class="body"><b>Money received</b><span>₦45,000 from Grace Okon · 2m ago</span></div></div>
-      <div class="list-row"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="body"><b>Electricity token delivered</b><span>04510023 · 1h ago</span></div></div>
-      <div class="list-row"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M9 9h4.5a2.5 2.5 0 010 5H9"/></svg></div><div class="body"><b>Loan repayment due in 3 days</b><span>₦30,250 · reminder</span></div></div>
-      <div class="list-row" style="border-bottom:none;"><div class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6FCBA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="body"><b>New device login detected</b><span>iPhone 16 Pro · Lagos · yesterday</span></div></div>
+      <div class="card" style="margin:12px 22px;">
+        <b style="font-size:14px;">No notifications yet</b>
+        <p style="font-size:12.5px;color:var(--muted);line-height:1.6;">Account and transaction notifications will appear here when notification delivery is connected.</p>
+      </div>
     </div>
   </div>
 
@@ -905,17 +849,9 @@
   <div class="screen" id="spendLimit">
     <div class="topbar"><div class="iconbtn back" onclick="go('cards')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></div><h3>Spend Limit</h3></div>
     <div class="scroll">
-      <p class="hint" style="padding-top:6px;">Set a daily maximum for card transactions. You can change this anytime.</p>
-      <div class="keypad-preview px"><span class="cur">₦</span><input type="text" id="limitAmount" inputmode="numeric" value="300,000" oninput="formatAmt(this)"></div>
-      <p class="center-text" style="font-size:12.5px; color:var(--muted); margin-bottom:20px;">Daily spend limit</p>
-      <div class="pill-row" style="justify-content:center;">
-        <div class="pill" onclick="setLimit(this,100000)">₦100k</div>
-        <div class="pill active" onclick="setLimit(this,300000)">₦300k</div>
-        <div class="pill" onclick="setLimit(this,500000)">₦500k</div>
-        <div class="pill" onclick="setLimit(this,1000000)">₦1M</div>
-      </div>
-      <div class="px" style="margin-top:26px;">
-        <button class="btn btn-primary" onclick="openResult(true,'Spend limit updated', `Your daily card limit is now ${document.getElementById('limitAmount').value}.`, function(){ go('cards'); })">Save Limit</button>
+      <div class="card" style="margin:12px 22px;">
+        <b style="font-size:14px; display:block;">Spend limits are not active yet</b>
+        <p style="font-size:12.5px; color:var(--muted); margin:8px 0 0; line-height:1.6;">Card spending and daily-limit controls are not connected to a live card processor. No limit can be changed from this screen yet.</p>
       </div>
     </div>
   </div>
@@ -924,14 +860,10 @@
   <div class="screen" id="identityVerification">
     <div class="topbar"><div class="iconbtn back" onclick="go('profile')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></div><h3>Identity Verification</h3></div>
     <div class="scroll">
-      <div class="card" style="margin:6px 22px; display:flex; align-items:center; gap:14px; background:var(--mint-tint); border:none;">
-        <div style="width:44px;height:44px;border-radius:13px;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--mint-deep);flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6FCBA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-        <div><b style="font-size:14px; display:block;">You're Tier 3 verified</b><span style="font-size:12px; color:var(--mint-deep);">Highest tier — no further limits</span></div>
+      <div class="card" style="margin:6px 22px;">
+        <b style="font-size:14px; display:block;">Identity verification is not connected yet</b>
+        <p style="font-size:12.5px; color:var(--muted); margin:8px 0 0; line-height:1.6;">Your verification status and transaction limits will appear here when a verified identity-check provider is integrated. No verification level is currently being claimed.</p>
       </div>
-      <div class="section-head"><h3>Verification levels</h3><span></span></div>
-      <div class="list-row"><div class="ic" style="background:var(--mint-tint); color:var(--mint-deep);"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div class="body"><b>Tier 1 — Phone &amp; BVN</b><span>₦50,000 daily limit · Completed</span></div><div class="status-tag success">Done</div></div>
-      <div class="list-row"><div class="ic" style="background:var(--mint-tint); color:var(--mint-deep);"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div class="body"><b>Tier 2 — Government ID</b><span>₦500,000 daily limit · Completed</span></div><div class="status-tag success">Done</div></div>
-      <div class="list-row" style="border-bottom:none;"><div class="ic" style="background:var(--mint-tint); color:var(--mint-deep);"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><div class="body"><b>Tier 3 — Proof of address</b><span>Unlimited transactions · Completed</span></div><div class="status-tag success">Done</div></div>
     </div>
   </div>
 
@@ -939,21 +871,10 @@
   <div class="screen" id="referEarn">
     <div class="topbar"><div class="iconbtn back" onclick="go('profile')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></div><h3>Refer &amp; Earn</h3></div>
     <div class="scroll">
-      <div class="wallet-card" style="margin-top:6px; text-align:center;">
-        <span style="color:#9FB3AC; font-size:12.5px;">You've earned</span>
-        <div class="balance">₦12,000</div>
-        <div class="balance-sub" style="justify-content:center;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg> from 12 successful referrals</div>
+      <div class="card" style="margin:6px 22px;">
+        <b style="font-size:14px; display:block;">Referrals are not available yet</b>
+        <p style="font-size:12.5px; color:var(--muted); margin:8px 0 0; line-height:1.6;">Referral codes, rewards and earnings will be shown here after the referral programme is implemented and connected to verified transactions.</p>
       </div>
-      <div class="px" style="margin-top:22px;">
-        <label style="font-size:12.5px; font-weight:600; color:var(--muted);">Your referral code</label>
-        <div class="acct-badge" style="display:flex; width:100%; justify-content:space-between; background:var(--surface); color:var(--ink); border:1.5px solid var(--line); margin-top:8px;" onclick="referCopy(this)">
-          <div class="copied-pill" id="referCopiedPill">Copied!</div>
-          <b>DAVID-PWX2291</b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
-        </div>
-        <button class="btn btn-primary" style="margin-top:18px;" onclick="toast('Share sheet opened')">Share Invite Link</button>
-      </div>
-      <div class="section-head"><h3>How it works</h3><span></span></div>
-      <div class="list-row" style="border-bottom:none;"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 010-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 000-5C13 2 12 7 12 7z"/></svg></div><div class="body"><b>Earn ₦1,000 per friend</b><span>They must fund their wallet once to qualify</span></div></div>
     </div>
   </div>
 
@@ -997,7 +918,7 @@
   <div class="screen" id="liveChat">
     <div class="topbar"><div class="iconbtn back" onclick="go('support')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></div><h3>Live Chat</h3></div>
     <div class="scroll px" style="padding-top:16px; display:flex; flex-direction:column; gap:12px;" id="chatLog">
-      <div style="align-self:flex-start; background:var(--surface); border:1px solid var(--line); padding:12px 15px; border-radius:16px 16px 16px 4px; font-size:13.5px; max-width:80%;">Hi there 👋 I'm Tomi from PawchPay support. How can I help you today?</div>
+      <div style="align-self:flex-start; background:var(--surface); border:1px solid var(--line); padding:12px 15px; border-radius:16px 16px 16px 4px; font-size:13.5px; max-width:80%;">Support chat is not connected to a support team yet. Please contact the PawchPay team through its official support channel.</div>
     </div>
     <div class="px" style="display:flex; gap:10px; padding-top:12px; padding-bottom:18px;">
       <input type="text" id="chatInput" placeholder="Type a message…" style="flex:1; height:48px; border-radius:14px; border:1.5px solid var(--line); background:var(--surface); padding:0 15px; font-size:14px;" onkeydown="if(event.key==='Enter') sendChat();">
@@ -1194,29 +1115,25 @@ function startTimer(){
   },1000);
 }
 function verifyOtp(){
-  const boxes = document.querySelectorAll('#otp .otp-boxes input');
-  const vals = Array.from(boxes).map(b=>b.value);
-  const filled = vals.every(v=>v.length===1);
-  if(!filled){ toast('Enter all 6 digits'); return; }
-  const last = vals[5];
-  if(last === '0'){
-    openResult(false, 'Verification failed', 'That code looks incorrect or has expired. Please try again.');
-  } else {
-    openResult(true, 'Verification successful', 'Welcome to PawchPay — your dashboard is ready.', ()=>{ switchTab('dashboard'); boxes.forEach(b=>b.value=''); });
-  }
+  openResult(false, 'Verification unavailable', 'New-device email verification is not active yet. No code was sent and this device has not been trusted.');
 }
 
 // -------- Dashboard: balance mask --------
+// Account-specific balance and account number are supplied only after a
+// verified session loads. Never display or copy placeholder financial data.
 let balanceVisible = true;
 function toggleBalance(){
   balanceVisible = !balanceVisible;
-  document.getElementById('balanceTxt').textContent = balanceVisible ? '₦248,530.00' : '₦•••••••';
+  const balance = document.getElementById('balanceTxt');
+  if (balance) balance.textContent = '—';
 }
 function copyAcct(el){
-  navigator.clipboard && navigator.clipboard.writeText('8102447190').catch(()=>{});
   const pill = document.getElementById('copiedPill');
-  pill.classList.add('show');
-  setTimeout(()=>pill.classList.remove('show'), 1400);
+  if (pill) {
+    pill.textContent = 'Account details unavailable';
+    pill.classList.add('show');
+    setTimeout(()=>pill.classList.remove('show'), 1400);
+  }
 }
 
 // -------- Send money flow --------
@@ -1355,23 +1272,7 @@ function applyLoan(){
   openResult(false, 'Loans coming soon', 'PawchLoan is not available yet. No application was submitted.');
 }
 
-// -------- Cards screen --------
-let cvvVisible = false;
-function revealCvv(){
-  cvvVisible = !cvvVisible;
-  document.getElementById('cardCvv').textContent = cvvVisible ? '482' : '•••';
-}
-function copyCardNum(){
-  navigator.clipboard && navigator.clipboard.writeText('5399123456784471').catch(()=>{});
-  toast('Card number copied');
-}
-function toggleFreeze(rowEl){
-  const toggle = rowEl.querySelector('.toggle');
-  toggle.classList.toggle('on');
-  const label = document.getElementById('freezeLabel');
-  label.textContent = toggle.classList.contains('on') ? 'Card frozen' : 'Freeze card';
-  toast(toggle.classList.contains('on') ? 'Card frozen — no transactions allowed' : 'Card unfrozen');
-}
+// Card controls remain unavailable until a card issuer is integrated.
 
 // -------- Result / Confirm modals --------
 function openResult(success, title, desc, onDone){
@@ -1403,13 +1304,7 @@ function setLimit(el, amt){
   document.getElementById('limitAmount').value = amt.toLocaleString();
 }
 
-// -------- Refer & earn --------
-function referCopy(el){
-  navigator.clipboard && navigator.clipboard.writeText('DAVID-PWX2291').catch(()=>{});
-  const pill = document.getElementById('referCopiedPill');
-  pill.classList.add('show');
-  setTimeout(()=>pill.classList.remove('show'), 1400);
-}
+// Referral sharing stays disabled until the referral programme is implemented.
 
 // -------- Change PIN (2-step: set, confirm) --------
 let pinStep = 1, pinFirstValue = '';
