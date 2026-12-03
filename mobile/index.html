@@ -512,7 +512,7 @@
         <div class="balance-sub"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6FCBA5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> <span id="balanceSub">0 transactions recorded</span></div>
         <div class="acct-badge" onclick="copyAcct(this)">
           <div class="copied-pill" id="copiedPill">Copied!</div>
-          <span>PawchPay •</span><b id="acctNumber">—</b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          <span>PawchPay ID •</span><b id="acctNumber">—</b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
         </div>
       </div>
 
@@ -529,8 +529,8 @@
         <span style="font-size:20px;color:var(--muted);">›</span>
       </div>
 
-      <div class="card" style="margin:22px 22px 0;">
-        <b style="font-size:14px;">Loan services are not available yet</b>
+      <div class="card" role="button" aria-label="PawchPay Loans" onclick="go('loan')" style="margin:22px 22px 0;cursor:pointer;">
+        <b style="font-size:14px;">PawchPay Loans · Coming soon</b>
         <p style="font-size:12.5px;color:var(--muted);line-height:1.6;margin:8px 0 0;">PawchPay has not connected a lending provider. No loan eligibility or approval is currently offered.</p>
       </div>
 
@@ -717,15 +717,19 @@
   <div class="screen" id="loan">
     <div class="topbar"><div class="iconbtn back" onclick="go('dashboard')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></div><h3>PawchLoan</h3></div>
     <div class="scroll">
-      <div class="card" style="margin:18px 22px;">
-        <b style="font-size:15px;">PawchLoan is not available yet</b>
-        <p style="font-size:12.5px;color:var(--muted);line-height:1.6;margin:8px 0 0;">Loan applications, eligibility checks, interest rates and repayments are not connected to a lending provider. No loan offer is being made and no application can be submitted.</p>
+      <div class="card" style="margin:18px 22px;text-align:center;padding:30px 22px;">
+        <div style="width:64px;height:64px;margin:0 auto 16px;border-radius:20px;background:var(--mint-tint);color:var(--mint-deep);display:flex;align-items:center;justify-content:center;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M9 9h4.5a2.5 2.5 0 010 5H9"/></svg></div>
+        <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mint-deep);background:var(--mint-tint);padding:5px 12px;border-radius:999px;">Coming soon</span>
+        <h2 style="font-size:21px;margin:14px 0 8px;">PawchPay Loans</h2>
+        <p style="font-size:13px;color:var(--muted);line-height:1.65;margin:0;">Loan applications are not open yet. We're working with licensed partners to bring you simple, transparent loans right inside PawchPay.</p>
       </div>
-      <div class="section-head"><h3>Loan history</h3><span></span></div>
       <div class="card" style="margin:6px 22px;">
-        <b style="font-size:14px;">No loan history available</b>
-        <p style="font-size:12.5px;color:var(--muted);line-height:1.6;">Loan applications and repayments are not connected to PawchPay yet.</p>
+        <b style="font-size:14px;">What to expect</b>
+        <p style="font-size:12.5px;color:var(--muted);line-height:1.7;margin:8px 0 0;">• Clear terms shown before you accept<br>• Secure, PIN-protected decisions<br>• Repayment tracking in your PawchPay app</p>
       </div>
+      <p style="font-size:11.5px;color:var(--muted-2);text-align:center;line-height:1.6;margin:14px 30px 24px;">No loan offer is being made and no application can be submitted at this time.</p>
+    </div>
+  </div>
     </div>
   </div>
 
