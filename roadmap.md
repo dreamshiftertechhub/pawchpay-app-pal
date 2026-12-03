@@ -1,5 +1,14 @@
 # PawchPay completion roadmap
 
+## Physical Android testing fixes (current batch)
+- [x] Display the database account number without phone fallback or stale account details.
+- [x] Require matching registration passwords.
+- [x] Open existing bill categories without offering unconnected payments.
+- [x] Use white labels on contrast-safe green CTAs.
+- [x] Navigate Android Back through screens and confirm exit only from Home.
+- [x] Verify the signed-in dashboard, all bill categories, password confirmation and Back decisions in preview; six focused tests pass and the automatic preview reports build OK.
+- [ ] Verify native Back on a physical device after the user authorizes a later APK (blocked: no APK requested in this batch).
+
 - [x] Finish the dark splash with the transparent uploaded logo and no simulated phone indicators.
 - [x] Make the app installable from the home screen with its own icon.
 - [x] Connect Send Money, transaction PIN, bank search, and saved recipients to the secure server backend.

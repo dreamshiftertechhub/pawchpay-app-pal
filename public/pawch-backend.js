@@ -82,11 +82,10 @@ function render() {
   setText("profileEmail", state.user?.email || "");
   setText("profileBalance", money(bal));
   setText("profileTxCount", String(state.txns.length));
-  if (state.profile?.account_number) {
-    const a = state.profile.account_number;
-    setText("acctNumber", a);
-    window.__acctNumber = a;
-  }
+  // Never substitute the login phone or retain a previous user's account.
+  const accountNumber = state.profile?.account_number || "";
+  setText("acctNumber", accountNumber || "Account unavailable");
+  window.__acctNumber = accountNumber;
 
   const today = state.txns.filter((t) => new Date(t.created_at).toDateString() === new Date().toDateString());
   const older = state.txns.filter((t) => new Date(t.created_at).toDateString() !== new Date().toDateString());
@@ -117,6 +116,7 @@ async function refresh() {
 
   // Publish a new snapshot only after every required query succeeds. This
   // prevents a failed request from replacing a real balance with a fake zero.
+  window.__pawchSignedIn = true;
   state.user = user;
   state.profile = profileResult.data;
   state.wallet = walletResult.data;
@@ -152,7 +152,9 @@ window.doLogin = async function () {
 };
 
 window.doSignUp = async function () {
+  window.checkSignUp();
   const btn = $("signUpBtn");
+  if (btn.disabled || $("suPass").value !== $("suConfirmPass").value) return;
   btn.disabled = true;
   const { error } = await sb.auth.signUp({
     email: $("suEmail").value.trim(),
@@ -179,7 +181,10 @@ window.doSignUp = async function () {
 
 window.logoutFlow = async function () {
   await sb.auth.signOut();
+  window.__pawchSignedIn = false;
+  window.__acctNumber = "";
   state.user = state.profile = state.wallet = null;
+  render();
   state.txns = [];
   toast("Logged out");
   setTimeout(() => {
@@ -195,6 +200,7 @@ window.toggleBalance = function () {
 };
 
 window.copyAcct = function () {
+  if (!window.__acctNumber) return toast("Account details unavailable");
   navigator.clipboard && navigator.clipboard.writeText(window.__acctNumber || "").catch(() => {});
   const pill = $("copiedPill");
   pill.classList.add("show");
@@ -782,7 +788,7 @@ window.fundGoal = async function () {
 // ---------- password show/hide ----------
 const EYE = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
 const EYE_OFF = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19M1 1l22 22"/><path d="M14.12 14.12a3 3 0 11-4.24-4.24"/></svg>';
-["loginPass", "suPass"].forEach((id) => {
+["loginPass", "suPass", "suConfirmPass"].forEach((id) => {
   const input = $(id);
   if (!input || input.parentElement.classList.contains("pw-wrap")) return;
   const wrap = document.createElement("div");
