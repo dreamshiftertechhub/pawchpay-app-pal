@@ -16,3 +16,5 @@
 - Android icon and native splash are regenerated from the `assets/` brand images with `bunx @capacitor/assets generate --android` — never hand-edit generated `android/app/src/main/res` mipmap/splash files.
 - The Android debug APK is built by `.github/workflows/build-android.yml` (this workspace has no Java/Android toolchain); never claim an APK exists until a real build succeeds.
 - Android hardware Back delegates to the packaged client's screen stack; native exit confirmation is allowed only when the client reports Home, because WebView history does not track these screens.
+- Database changes go only through new Drizzle migrations (`drizzle/migrations`); `supabase/migrations` files are historical and were folded into Drizzle 0006, so never re-apply them separately.
+- Clients get SELECT-only table access (plus `profiles.full_name` UPDATE); all money and identity writes go through service-role server routes, because direct client writes bypassed ledger and PIN checks.

@@ -178,6 +178,7 @@ export type Database = {
           created_at: string
           goal_id: string
           id: string
+          reference: string | null
           user_id: string
         }
         ComputedFields: never
@@ -186,6 +187,7 @@ export type Database = {
           created_at?: string
           goal_id: string
           id?: string
+          reference?: string | null
           user_id: string
         }
         Update: {
@@ -193,6 +195,7 @@ export type Database = {
           created_at?: string
           goal_id?: string
           id?: string
+          reference?: string | null
           user_id?: string
         }
         Relationships: [
@@ -244,6 +247,42 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      savings_withdrawals: {
+        Row: {
+          amount: number
+          created_at: string
+          goal_id: string
+          id: string
+          reference: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          goal_id: string
+          id?: string
+          reference: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          goal_id?: string
+          id?: string
+          reference?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "savings_withdrawals_goal_id_fkey"
+            columns: ["goal_id"]
+            isOneToOne: false
+            referencedRelation: "savings_goals"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       transaction_security: {
         Row: {
@@ -400,10 +439,20 @@ export type Database = {
         Args: { p_amount: number; p_reference: string }
         Returns: boolean
       }
-      fund_savings_goal_for_user: {
-        Args: { p_amount: number; p_goal_id: string; p_user_id: string }
-        Returns: number
-      }
+      fund_savings_goal_for_user:
+        | {
+            Args: { p_amount: number; p_goal_id: string; p_user_id: string }
+            Returns: number
+          }
+        | {
+            Args: {
+              p_amount: number
+              p_goal_id: string
+              p_reference: string
+              p_user_id: string
+            }
+            Returns: number
+          }
       issue_login_code: { Args: Record<PropertyKey, never>; Returns: string }
       purchase_airtime_for_user: {
         Args: {
@@ -457,6 +506,15 @@ export type Database = {
           p_kind: string
           p_note?: string
           p_title: string
+        }
+        Returns: number
+      }
+      withdraw_savings_goal_for_user: {
+        Args: {
+          p_amount: number
+          p_goal_id: string
+          p_reference: string
+          p_user_id: string
         }
         Returns: number
       }
