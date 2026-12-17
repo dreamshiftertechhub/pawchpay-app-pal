@@ -375,6 +375,34 @@
   .ticket{background:var(--mint);border-radius:18px}.ticket-sub b{color:var(--amber-tint)}.ticket-perf .notch-l,.ticket-perf .notch-r{background:var(--bg)}
   .new-recipient-btn{width:100%;margin-top:10px;min-height:58px;border:1px dashed color-mix(in srgb,var(--mint) 55%,var(--line));border-radius:15px;background:var(--mint-tint);color:var(--ink);display:flex;align-items:center;gap:12px;padding:10px 13px;text-align:left;font-family:'Figtree';cursor:pointer}.new-recipient-icon{width:36px;height:36px;border-radius:12px;color:var(--cta-foreground);background:var(--cta-background);display:grid;place-items:center;font-size:25px;line-height:1}.new-recipient-btn b,.new-recipient-btn small{display:block}.new-recipient-btn b{font-size:13.5px}.new-recipient-btn small{font-size:11.5px;color:var(--muted);margin-top:2px}.new-recipient-arrow{margin-left:auto;font-size:25px;color:var(--mint-deep)}
   .contact-panel{top:148px}.sheet{border-radius:24px 24px 0 0}.secure-sheet{text-align:left}.secure-sheet>h2,.secure-sheet>p{text-align:center}.secure-mark{width:48px;height:48px;border-radius:16px;background:var(--mint-tint);color:var(--mint-deep);display:grid;place-items:center;margin:0 auto 14px;font-size:22px;font-weight:800}.pin-label{display:block;font-size:12.5px;font-weight:700;margin-bottom:7px}.pin-entry{width:100%;height:58px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);text-align:center;font:700 25px 'Outfit';letter-spacing:10px;color:var(--ink)}.pin-entry:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 4px var(--mint-tint)}.pin-help{text-align:center!important;font-size:11.5px!important;margin:8px 0 18px!important}.sheet-head{display:flex;text-align:left;align-items:flex-start;margin-bottom:18px}.sheet-head h2,.sheet-head p{margin-left:0;text-align:left}.sheet-head p{margin-bottom:0}.modal-close{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);font-size:24px;color:var(--muted);margin-left:auto}.recipient-sheet{text-align:left}
+  /* Recipient details: a compact, numbered account passport. */
+  .recipient-sheet{padding:0;max-height:calc(100% - 24px);overflow-y:auto;overscroll-behavior:contain;border-radius:30px 30px 0 0;text-align:left;scrollbar-width:thin}
+  .recipient-intro{position:relative;overflow:hidden;background:var(--ink);color:var(--surface);padding:26px 24px 24px;border-radius:30px 30px 0 0}
+  .recipient-intro::after{content:'';position:absolute;width:180px;height:180px;border:1px solid color-mix(in srgb,var(--surface) 12%,transparent);border-radius:50%;right:-80px;top:35px;pointer-events:none}
+  .recipient-eyebrow{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--mint-tint);margin-bottom:18px}
+  .recipient-intro h2{font-size:27px;letter-spacing:-.7px;margin:0 44px 7px 0;line-height:1.15}
+  .recipient-intro p{color:color-mix(in srgb,var(--surface) 76%,transparent);margin:0;max-width:280px;font-size:13px}
+  .recipient-intro .modal-close{position:absolute;top:20px;right:20px;width:38px;height:38px;border-color:color-mix(in srgb,var(--surface) 20%,transparent);background:color-mix(in srgb,var(--surface) 8%,transparent);color:var(--surface);z-index:1;cursor:pointer}
+  .recipient-body{padding:22px 22px 0;background:var(--bg)}
+  .recipient-step{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;margin-bottom:19px}
+  .recipient-step-number{width:25px;height:25px;border-radius:8px;background:var(--mint-tint);color:var(--mint-deep);display:grid;place-items:center;font:600 11px 'Outfit';margin-top:1px}
+  .recipient-step .field{margin:0;min-width:0}
+  .recipient-step label{font-size:13px;margin-bottom:9px}
+  .recipient-step small{display:block;font-size:11px;line-height:1.5;color:var(--muted);margin-top:7px}
+  .recipient-step #newRecipientAccount{font:500 22px 'Outfit';letter-spacing:2px;height:58px}
+  .recipient-step #newRecipientAccount::placeholder{font:400 13px 'Figtree';letter-spacing:0}
+  .recipient-bank-search{position:relative;margin-bottom:8px}
+  .recipient-bank-search svg{position:absolute;left:14px;top:17px;color:var(--muted);pointer-events:none}
+  .recipient-bank-search #bankSearch{padding-left:40px;background:var(--surface);font-size:13px}
+  .recipient-identity{padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+  .recipient-identity label{display:flex;gap:7px;align-items:center;color:var(--mint-deep);font-size:11px;margin-bottom:4px}
+  .recipient-identity #newRecipientName{background:transparent;border:0;padding:0;height:34px;font-size:14px;box-shadow:none}
+  .recipient-actions{padding:16px 22px max(24px,env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
+  .recipient-actions #verifyAcctBtn{background:var(--mint-tint);border:1px solid var(--line);color:var(--mint-deep);margin-bottom:10px}
+  .recipient-actions #saveRecipientBtn:disabled{opacity:1;background:var(--line);color:var(--muted);box-shadow:none;cursor:not-allowed}
+  .recipient-actions p{display:flex;justify-content:center;align-items:center;gap:5px;font-size:10.5px;color:var(--muted);margin:11px 0 0}
+  .recipient-sheet button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+  @media(max-height:700px){.recipient-intro{padding:20px 22px}.recipient-eyebrow{margin-bottom:10px}.recipient-body{padding-top:16px}.recipient-step{margin-bottom:14px}.recipient-actions{padding-top:12px}}
   .modal-layer{background:rgba(23,39,37,.55);backdrop-filter:blur(5px)}.receipt{background:var(--bg)}
   .virtual-card{background:var(--mint)}.segmented .seg.active,.pill.active{background:var(--ink);color:var(--surface)}
   .screen{visibility:hidden;transition:none;transform:none}.screen.active{visibility:visible;animation:screenIn .2s ease both}@keyframes screenIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
@@ -996,13 +1024,35 @@
   </div>
 
   <div class="modal-layer" id="newRecipientModal">
-    <div class="sheet recipient-sheet">
-      <div class="sheet-head"><div><h2>Add new recipient</h2><p>Enter the recipient’s account details.</p></div><button class="modal-close" onclick="closeModal('newRecipientModal')" aria-label="Close">×</button></div>
-      <div class="field"><label>Account number</label><input id="newRecipientAccount" type="text" inputmode="numeric" maxlength="10" placeholder="10-digit account number"></div>
-      <div class="field"><label>Bank</label><input id="bankSearch" type="search" placeholder="Search bank (e.g. Opay, GTBank)" autocomplete="off" style="margin-bottom:8px"><select id="newRecipientBank" size="1"><option value="">Select bank</option><option>Access Bank</option><option>Access Bank (Diamond)</option><option>Carbon</option><option>CitiBank</option><option>Ecobank</option><option>FairMoney</option><option>Fidelity Bank</option><option>First Bank of Nigeria</option><option>First City Monument Bank (FCMB)</option><option>Globus Bank</option><option>Guaranty Trust Bank (GTBank)</option><option>Heritage Bank</option><option>Jaiz Bank</option><option>Keystone Bank</option><option>Kuda Bank</option><option>Opay</option><option>Palmpay</option><option>Parallex Bank</option><option>Polaris Bank</option><option>Providus Bank</option><option>Stanbic IBTC</option><option>Standard Chartered</option><option>Sterling Bank</option><option>SunTrust Bank</option><option>Titan Trust Bank</option><option>Union Bank</option><option>United Bank for Africa (UBA)</option><option>Unity Bank</option><option>VFD Bank</option><option>Wema Bank</option><option>Zenith Bank</option></select></div>
-      <div class="field"><label>Recipient name</label><input id="newRecipientName" type="text" placeholder="Verified automatically" readonly></div>
-      <button class="btn btn-outline" id="verifyAcctBtn" type="button" onclick="verifyRecipientAccount()" style="margin-bottom:10px;">Verify account name</button>
-      <button class="btn btn-primary" id="saveRecipientBtn" disabled onclick="saveNewRecipient()">Add recipient</button>
+    <div class="sheet recipient-sheet" role="dialog" aria-modal="true" aria-labelledby="recipientHeading">
+      <div class="recipient-intro">
+        <div class="recipient-eyebrow"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4v5c0 5-8 9-8 9s-8-4-8-9V7l8-4z"/><path d="M8 12l3 3 5-6"/></svg> Your next connection</div>
+        <h2 id="recipientHeading">Add new recipient</h2>
+        <p>A few details. The right person.<br>Let's check their bank account first.</p>
+        <button class="modal-close" type="button" onclick="closeModal('newRecipientModal')" aria-label="Close">×</button>
+      </div>
+      <div class="recipient-body">
+        <div class="recipient-step">
+          <span class="recipient-step-number" aria-hidden="true">01</span>
+          <div class="field"><label for="newRecipientAccount">Account number</label><input id="newRecipientAccount" type="text" inputmode="numeric" maxlength="10" placeholder="10-digit account number" aria-describedby="recipientAccountHint"><small id="recipientAccountHint">Enter the account number, not a phone number.</small></div>
+        </div>
+        <div class="recipient-step">
+          <span class="recipient-step-number" aria-hidden="true">02</span>
+          <div class="field"><label for="newRecipientBank">Choose their bank</label>
+            <div class="recipient-bank-search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg><input id="bankSearch" type="search" aria-label="Search banks" placeholder="Search bank (e.g. Opay, GTBank)" autocomplete="off"></div>
+            <select id="newRecipientBank" size="1"><option value="">Select bank</option><option>Access Bank</option><option>Access Bank (Diamond)</option><option>Carbon</option><option>CitiBank</option><option>Ecobank</option><option>FairMoney</option><option>Fidelity Bank</option><option>First Bank of Nigeria</option><option>First City Monument Bank (FCMB)</option><option>Globus Bank</option><option>Guaranty Trust Bank (GTBank)</option><option>Heritage Bank</option><option>Jaiz Bank</option><option>Keystone Bank</option><option>Kuda Bank</option><option>Opay</option><option>Palmpay</option><option>Parallex Bank</option><option>Polaris Bank</option><option>Providus Bank</option><option>Stanbic IBTC</option><option>Standard Chartered</option><option>Sterling Bank</option><option>SunTrust Bank</option><option>Titan Trust Bank</option><option>Union Bank</option><option>United Bank for Africa (UBA)</option><option>Unity Bank</option><option>VFD Bank</option><option>Wema Bank</option><option>Zenith Bank</option></select>
+          </div>
+        </div>
+        <div class="recipient-step">
+          <span class="recipient-step-number" aria-hidden="true">03</span>
+          <div class="field recipient-identity"><label for="newRecipientName"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/></svg> Recipient name</label><input id="newRecipientName" type="text" placeholder="Appears after account verification" readonly><small>Check the name before adding this recipient.</small></div>
+        </div>
+      </div>
+      <div class="recipient-actions">
+        <button class="btn btn-outline" id="verifyAcctBtn" type="button" onclick="verifyRecipientAccount()">Verify account name</button>
+        <button class="btn btn-primary" id="saveRecipientBtn" disabled onclick="saveNewRecipient()">Add recipient</button>
+        <p>No money is sent when you add a recipient.</p>
+      </div>
     </div>
   </div>
 
