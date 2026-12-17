@@ -35,6 +35,12 @@ describe("Android screen Back", () => {
     expect(h.run("handleAndroidBack()")).toBe(false); expect(h.active()).toBe("dashboard");
     expect(h.run("handleAndroidBack()")).toBe(true);
   });
+  test("nested education PIN screen returns to Education then Bills", () => {
+    const h = harness(); h.context.window.__pawchSignedIn = true;
+    h.run("switchTab('dashboard'); go('bills'); go('billCategory4'); go('educationWaec')");
+    expect(h.run("handleAndroidBack()")).toBe(false); expect(h.active()).toBe("billCategory4");
+    expect(h.run("handleAndroidBack()")).toBe(false); expect(h.active()).toBe("bills");
+  });
   test("root profile returns Home, not exit", () => {
     const h = harness(); h.context.window.__pawchSignedIn = true; h.run("switchTab('profile')");
     expect(h.run("handleAndroidBack()")).toBe(false); expect(h.active()).toBe("dashboard");
