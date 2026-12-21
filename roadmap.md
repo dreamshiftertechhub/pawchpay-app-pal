@@ -18,3 +18,9 @@
 - [ ] Complete secure Paystack wallet funding (checkout + verify) — currently "coming soon".
 - [ ] Complete airtime/bills via a real provider (VTpass/Flutterwave) — currently "coming soon".
 - [ ] Verify the main flows in the installed Android app on a real phone.
+
+## Native iPhone and Android app (expo/)
+- [x] Wallet, Save, Bills, You and Send money screens in PawchPay's look, on clearly marked example data.
+- [ ] Connect sign-in with existing PawchPay accounts (waits on the account connection files that appear at the start of the next request).
+- [ ] Show the signed-in customer's real balance, history, goals and recipients (needs new server routes; the user must approve them and a publish).
+- [ ] Check the app on a real iPhone and Android phone.

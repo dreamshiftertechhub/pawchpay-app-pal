@@ -18,3 +18,5 @@
 - Android hardware Back delegates to the packaged client's screen stack; native exit confirmation is allowed only when the client reports Home, because WebView history does not track these screens.
 - Database changes go only through new Drizzle migrations (`drizzle/migrations`); `supabase/migrations` files are historical and were folded into Drizzle 0006, so never re-apply them separately.
 - Clients get SELECT-only table access (plus `profiles.full_name` UPDATE); all money and identity writes go through service-role server routes, because direct client writes bypassed ledger and PIN checks.
+- The native iPhone/Android app lives in `expo/` (Expo Router) and is the mobile app going forward; the Capacitor `android/` + `mobile/` wrapper stays untouched until the user retires it, because installed test builds still use it.
+- The `expo/` app shows example data from `expo/lib/sample.ts` until PawchPay sign-in is connected; its data must then come only from typed operations under `src/routes/api/public/`, never direct table access, so installed builds survive schema changes.
